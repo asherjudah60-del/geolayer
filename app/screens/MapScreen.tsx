@@ -27,6 +27,7 @@ import {
 import type { LocationCoordinates } from '@/state/useLocationStore';
 import { useLocationStore } from '@/state/useLocationStore';
 import { useMapViewStore } from '@/state/useMapViewStore';
+import { MOCK_NODES } from '@/state/mockNodes';
 import type { GeoNode } from '@/state/useNodeStore';
 import { useNodeStore } from '@/state/useNodeStore';
 import type { NodeActionType } from '@/types/nodeActions';
@@ -68,6 +69,7 @@ export default function MapScreen() {
   const setFollowUser = useMapViewStore((state) => state.setFollowUser);
   const toggleFollowUser = useMapViewStore((state) => state.toggleFollowUser);
   const nodes = useNodeStore((state) => state.nodes);
+  const setNodes = useNodeStore((state) => state.setNodes);
   const nodeSyncStatus = useNodeStore((state) => state.syncStatus);
   const nodeSyncError = useNodeStore((state) => state.syncError);
   const selectedNodeId = useNodeStore((state) => state.selectedNodeId);
@@ -81,6 +83,12 @@ export default function MapScreen() {
   );
 
   useNodeSync();
+
+  useEffect(() => {
+    if (nodes.length === 0) {
+      setNodes(MOCK_NODES);
+    }
+  }, [nodes.length, setNodes]);
 
   const centerMap = useCallback((coordinates: LocationCoordinates) => {
     isProgrammaticMoveRef.current = true;
